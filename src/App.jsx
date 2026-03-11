@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Coffee, BedDouble, Info } from 'lucide-react';
+import { Eye, BedDouble, Info } from 'lucide-react';
 
 const SleepCycleClock = () => {
   const [startTime, setStartTime] = useState(22 * 60);
@@ -115,37 +115,37 @@ const SleepCycleClock = () => {
   };
 
   const handPos = getHandCoords(startTime, 62);
-  const label1 = isBiphasic ? "第一段" : "一段式";
+  const label1 = isBiphasic ? "1st" : "Sleep";
   const label1Pos = getLabelCoords(startTime, firstSleepDuration, TEXT_RADIUS);
   const label2Pos = getLabelCoords(secondSleepStart, secondSleepDuration, TEXT_RADIUS);
 
   /* ── Monochrome palette — now driven by isDark ── */
   const t = {
-    pageBg: isDark ? BLACK : WHITE,
-    panelBg: isDark ? '#1a1a1a' : '#ffffff',
-    panelBorder: isDark ? '#2a2a2a' : '#d8d8d8',
-    text: isDark ? WHITE : BLACK,
-    sub: isDark ? '#808080' : '#666666',
-    faint: isDark ? '#444444' : '#c0c0c0',
-    btnBg: isDark ? '#2a2a2a' : '#e8e8e8',
-    btnText: isDark ? WHITE : BLACK,
-    btnActiveBg: isDark ? WHITE : BLACK,
-    btnActiveText: isDark ? BLACK : WHITE,
-    toggleOn: isDark ? WHITE : BLACK,
-    toggleOff: isDark ? '#444444' : '#b0b0b0',
-    toggleKnob: isDark ? BLACK : WHITE,
-    clockFace: isDark ? '#1a1a1a' : '#fafafa',
-    clockStroke: isDark ? '#333333' : '#d0d0d0',
-    clockTickMain: isDark ? '#888888' : '#888888',
+    pageBg:       isDark ? BLACK     : WHITE,
+    panelBg:      isDark ? '#1a1a1a' : '#ffffff',
+    panelBorder:  isDark ? '#2a2a2a' : '#d8d8d8',
+    text:         isDark ? WHITE     : BLACK,
+    sub:          isDark ? '#808080' : '#666666',
+    faint:        isDark ? '#444444' : '#c0c0c0',
+    btnBg:        isDark ? '#2a2a2a' : '#e8e8e8',
+    btnText:      isDark ? WHITE     : BLACK,
+    btnActiveBg:  isDark ? WHITE     : BLACK,
+    btnActiveText:isDark ? BLACK     : WHITE,
+    toggleOn:     isDark ? WHITE     : BLACK,
+    toggleOff:    isDark ? '#444444' : '#b0b0b0',
+    toggleKnob:   isDark ? BLACK     : WHITE,
+    clockFace:    isDark ? '#1a1a1a' : '#fafafa',
+    clockStroke:  isDark ? '#333333' : '#d0d0d0',
+    clockTickMain:isDark ? '#888888' : '#888888',
     clockTickSub: isDark ? '#333333' : '#dcdcdc',
-    clockNum: isDark ? '#666666' : '#666666',
-    sectorFill: isDark ? 'rgba(244,244,244,0.18)' : 'rgba(17,17,17,0.14)',
-    sectorStroke: isDark ? 'rgba(244,244,244,0.4)' : 'rgba(17,17,17,0.35)',
-    gapFill: isDark ? 'rgba(244,244,244,0.06)' : 'rgba(17,17,17,0.05)',
-    hand: isDark ? WHITE : BLACK,
-    handTip: isDark ? BLACK : WHITE,
-    infoBg: isDark ? '#1f1f1f' : '#ececec',
-    infoText: isDark ? '#aaaaaa' : '#555555',
+    clockNum:     isDark ? '#666666' : '#666666',
+    sectorFill:   isDark ? 'rgba(244,244,244,0.18)' : 'rgba(17,17,17,0.14)',
+    sectorStroke: isDark ? 'rgba(244,244,244,0.4)'  : 'rgba(17,17,17,0.35)',
+    gapFill:      isDark ? 'rgba(244,244,244,0.06)' : 'rgba(17,17,17,0.05)',
+    hand:         isDark ? WHITE     : BLACK,
+    handTip:      isDark ? BLACK     : WHITE,
+    infoBg:       isDark ? '#1f1f1f' : '#ececec',
+    infoText:     isDark ? '#aaaaaa' : '#555555',
   };
 
   const btn = (active = false) => ({
@@ -165,17 +165,17 @@ const SleepCycleClock = () => {
         {/* ═══ Left: Controls ═══ */}
         <div className="space-y-6">
           <div className="p-6 rounded-2xl" style={{ background: t.panelBg, border: `1px solid ${t.panelBorder}`, transition: 'background 0.3s' }}>
-            <h1 className="text-2xl font-bold mb-6" style={{ color: t.text }}>90min Sleep Clock</h1>
+            <h1 className="text-2xl font-bold mb-6" style={{ color: t.text }}>R90 Sleep Clock</h1>
 
 
             {/* Cycle count */}
             <div className="mb-6">
-              <label className="block text-sm font-medium mb-2" style={{ color: t.sub }}>今晚總共想睡幾個週期？</label>
+              <label className="block text-sm font-medium mb-2" style={{ color: t.sub }}>How many cycles tonight?</label>
               <div className="flex items-center gap-4">
                 <button onClick={() => setTotalCycles(Math.max(1, totalCycles - 1))} className="w-10 h-10 rounded-full flex items-center justify-center text-xl font-bold" style={btn()}>-</button>
                 <div className="flex-1 text-center py-2 rounded-lg" style={{ background: t.pageBg, border: `1px solid ${t.panelBorder}` }}>
                   <span className="text-2xl font-bold" style={{ color: t.text }}>{totalCycles}</span>
-                  <span className="text-xs block" style={{ color: t.sub }}>週期 ({formatDuration(totalCycles * CYCLE_MINUTES)})</span>
+                  <span className="text-xs block" style={{ color: t.sub }}>cycles ({formatDuration(totalCycles * CYCLE_MINUTES)})</span>
                 </div>
                 <button onClick={() => setTotalCycles(Math.min(10, totalCycles + 1))} className="w-10 h-10 rounded-full flex items-center justify-center text-xl font-bold" style={btn()}>+</button>
               </div>
@@ -186,8 +186,8 @@ const SleepCycleClock = () => {
               <div className="flex items-center gap-3">
                 <BedDouble className="w-5 h-5" style={{ color: isBiphasic ? t.text : t.sub }} />
                 <div>
-                  <span className="block font-medium">兩段式睡眠模式</span>
-                  <span className="text-xs" style={{ color: t.sub }}>模擬前工業時代作息</span>
+                  <span className="block font-medium">Biphasic Sleep</span>
+                  <span className="text-xs" style={{ color: t.sub }}>Pre-industrial sleep pattern</span>
                 </div>
               </div>
               <button onClick={() => setIsBiphasic(!isBiphasic)} className="relative inline-flex h-6 w-11 items-center rounded-full" style={{ background: isBiphasic ? t.toggleOn : t.toggleOff, transition: 'background 0.2s' }}>
@@ -199,18 +199,18 @@ const SleepCycleClock = () => {
             {isBiphasic && (
               <div className="space-y-4 pl-4 ml-1" style={{ borderLeft: `2px solid ${t.faint}` }}>
                 <div>
-                  <label className="block text-sm font-medium mb-2" style={{ color: t.sub }}>第一覺睡多久？</label>
+                  <label className="block text-sm font-medium mb-2" style={{ color: t.sub }}>First sleep duration?</label>
                   <div className="flex items-center gap-4">
                     <button onClick={() => setFirstSleepCycles(Math.max(1, firstSleepCycles - 1))} className="w-8 h-8 rounded-full flex items-center justify-center font-bold" style={btn()}>-</button>
                     <div className="flex-1 text-center py-1.5 rounded-lg text-sm" style={{ background: t.pageBg, border: `1px solid ${t.panelBorder}` }}>
                       <span className="font-bold mr-2" style={{ color: t.text }}>{firstSleepCycles}</span>
-                      <span style={{ color: t.sub }}>週期 ({formatDuration(firstSleepCycles * CYCLE_MINUTES)})</span>
+                      <span style={{ color: t.sub }}>cycles ({formatDuration(firstSleepCycles * CYCLE_MINUTES)})</span>
                     </div>
                     <button onClick={() => setFirstSleepCycles(Math.min(Math.max(1, totalCycles - 1), firstSleepCycles + 1))} className="w-8 h-8 rounded-full flex items-center justify-center font-bold" style={btn()} disabled={firstSleepCycles >= totalCycles - 1}>+</button>
                   </div>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-2" style={{ color: t.sub }}>中途你想醒來多久？</label>
+                  <label className="block text-sm font-medium mb-2" style={{ color: t.sub }}>How long do you want to stay awake?</label>
                   <div className="flex flex-wrap gap-2">
                     {[30, 60, 90, 120, 150, 180].map(mins => (
                       <button key={mins} onClick={() => setGapDuration(mins)} className="px-3 py-1.5 rounded-lg text-xs font-medium" style={btn(gapDuration === mins)}>
@@ -221,7 +221,7 @@ const SleepCycleClock = () => {
                 </div>
                 <div className="p-3 rounded-lg text-xs flex items-start gap-2" style={{ background: t.infoBg, color: t.infoText }}>
                   <Info className="w-4 h-4 mt-0.5 shrink-0" />
-                  <p>剩餘 {remainingCycles > 0 ? remainingCycles : 0} 個週期 ({formatDuration(Math.max(0, remainingCycles * 90))}) 將被安排在第二覺。</p>
+                  <p>Remaining {remainingCycles > 0 ? remainingCycles : 0} cycles ({formatDuration(Math.max(0, remainingCycles * 90))}) will be scheduled for the second sleep.</p>
                 </div>
               </div>
             )}
@@ -230,7 +230,7 @@ const SleepCycleClock = () => {
           {/* ═══ Summary ═══ */}
           <div className="p-6 rounded-2xl" style={{ background: t.panelBg, border: `1px solid ${t.panelBorder}`, transition: 'background 0.3s' }}>
             <div className="flex justify-between items-center mb-4">
-              <h3 className="text-xs font-bold uppercase tracking-wider" style={{ color: t.sub }}>睡眠計畫預覽</h3>
+              <h3 className="text-xs font-bold uppercase tracking-wider" style={{ color: t.sub }}>Sleep Plan</h3>
               <button onClick={toggleAmPm} className="text-xs font-bold px-3 py-1.5 rounded" style={{ ...btn(), border: `1px solid ${t.panelBorder}` }}>
                 {isPm ? 'PM' : 'AM'}
               </button>
@@ -238,32 +238,32 @@ const SleepCycleClock = () => {
 
             <div className="space-y-4">
               <div className="flex justify-between items-center pb-3" style={{ borderBottom: `1px solid ${t.faint}` }}>
-                <span>入睡時間</span>
+                <span>Bedtime</span>
                 <span className="text-xl font-bold" style={{ color: t.text }}>{formatTime(startTime)}</span>
               </div>
 
               {isBiphasic && (
                 <>
                   <div className="flex justify-between items-center text-sm" style={{ color: t.sub }}>
-                    <span>第一覺起床</span>
+                    <span>First wake</span>
                     <span className="font-mono">{formatTime(firstWakeTime)}</span>
                   </div>
                   <div className="flex justify-between items-center text-sm p-2 rounded" style={{ background: t.infoBg, color: t.infoText }}>
                     <div className="flex items-center gap-2">
-                      <Coffee className="w-3 h-3" />
-                      <span>清醒時段</span>
+                      <Eye className="w-3 h-3" />
+                      <span>Awake</span>
                     </div>
                     <span className="font-mono">{formatTime(firstWakeTime)} - {formatTime(secondSleepStart)}</span>
                   </div>
                   <div className="flex justify-between items-center text-sm" style={{ color: t.sub }}>
-                    <span>第二覺入睡</span>
+                    <span>Second sleep</span>
                     <span className="font-mono">{formatTime(secondSleepStart)}</span>
                   </div>
                 </>
               )}
 
               <div className="flex justify-between items-center pt-2">
-                <span className="font-bold">最終起床</span>
+                <span className="font-bold">Wake up</span>
                 <span className="text-2xl font-bold" style={{ color: t.text }}>{formatTime(finalWakeTime)}</span>
               </div>
             </div>
@@ -291,7 +291,7 @@ const SleepCycleClock = () => {
                 {isBiphasic && remainingCycles > 0 && (
                   <mask id="mask-sector-2">
                     <rect x="0" y="0" width="200" height="200" fill="white" />
-                    <text x={label2Pos.x} y={label2Pos.y} textAnchor="middle" dominantBaseline="middle" fill="black" fontSize="7" fontWeight="800">第二段</text>
+                    <text x={label2Pos.x} y={label2Pos.y} textAnchor="middle" dominantBaseline="middle" fill="black" fontSize="7" fontWeight="800">2nd</text>
                   </mask>
                 )}
               </defs>
@@ -330,7 +330,7 @@ const SleepCycleClock = () => {
               <circle cx={handPos.x} cy={handPos.y} r="4" fill={t.handTip} stroke={t.hand} strokeWidth="2" />
             </svg>
           </div>
-          <p className="mt-8 text-center text-xs select-none" style={{ color: t.sub }}>點擊或拖曳時鐘設定起始點</p>
+          <p className="mt-8 text-center text-xs select-none" style={{ color: t.sub }}>Click or drag to set bedtime</p>
         </div>
       </div>
     </div>
